@@ -186,21 +186,13 @@ def plot_xy_series(gt_csv: Path, ekf_csv: Path, rel_ekf_csv: Path, output_dir: P
     rmse = np.sqrt((last_ekf_x - last_gt_x) ** 2 + (last_ekf_y - last_gt_y) ** 2)
     
     print(f"RMSE: {rmse:.2f} m")
-    print(f"Percentage inside confidence ellipse: {percentage_inside:.2f}%")
-    
-    last_P_xx = ekf_df["P_xx"].values[-1]
-    last_P_yy = ekf_df["P_yy"].values[-1]
-    last_P_xy = ekf_df["P_xy"].values[-1]
-    last_P = np.array([[last_P_xx, last_P_xy], [last_P_xy, last_P_yy]])
-    
-    last_w, last_v = np.linalg.eig(last_P)
-    print(f"Last covariance eigenvalues: {np.sqrt(last_w * 5.991)}")
+    print(f"Content ratio within position 95% confidence ellipse: {percentage_inside:.2f}%")
     
     # output csv
     output_csv = output_dir / "metric.csv"
     with open(output_csv, "w") as f:
-        f.write("rmse,percentage,last_w1,last_w2\n")
-        f.write(f"{rmse},{percentage_inside},{np.sqrt(last_w[0] * 5.991)},{np.sqrt(last_w[1] * 5.991)}\n")
+        f.write("rmse,content_ratio\n")
+        f.write(f"{rmse},{percentage_inside}\n")
 
 
 if __name__ == "__main__":
@@ -220,4 +212,3 @@ if __name__ == "__main__":
         output_dir=output_dir,
         slice_step=20
     )
-    

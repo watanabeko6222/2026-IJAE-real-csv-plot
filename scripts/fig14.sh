@@ -1,14 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-uv run src/trial/section3.py -s 100
-
-src_dir="results/section3/100"
-dst_dir="figs/4"
+dst_dir="figs/14"
 mkdir -p "$dst_dir"
 
-cp "$src_dir/ego_theta.png" "$dst_dir/"
-cp "$src_dir/ego_vel.png" "$dst_dir/"
-cp "$src_dir/sum_xy_2d_2.png" "$dst_dir/"
-
-echo "Copied 3 PNG files to $dst_dir"
+uv run plot.py --idx 011
+cp "results/011/abs_ekf_xy_series.png" "$dst_dir/011_abs_ekf_xy_series.png"
