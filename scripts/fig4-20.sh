@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-dst_dir="figs/14"
+dst_dir="figs/4-20"
 mkdir -p "$dst_dir"
 
 uv run plot.py --idx 011

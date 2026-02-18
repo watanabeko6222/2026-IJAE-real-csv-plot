@@ -50,17 +50,17 @@ csv
 ```
 
 ## 図の生成
-### Fig.14 用 (`idx=011`)
+### Fig.4-20 用 (`idx=011`)
 ```bash
-bash ./scripts/fig14.sh
+bash ./scripts/fig4-20.sh
 ```
 
-### Fig.15 用 (`011` 以外の数値ID)
+### Fig.4-21 用 (`011` 以外の数値ID)
 ```bash
-bash ./scripts/fig15.sh
+bash ./scripts/fig4-21.sh
 ```
 
 ## 出力先
 - 中間生成物: `results/<idx>/abs_ekf_xy_series.png`
-- Fig.14: `figs/14/011_abs_ekf_xy_series.png`
-- Fig.15: `figs/15/*_abs_ekf_xy_series.png`
+- Fig.4-20: `figs/4-20/011_abs_ekf_xy_series.png`
+- Fig.4-21: `figs/4-21/*_abs_ekf_xy_series.png`

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-dst_15="figs/15"
+dst_15="figs/4-21"
 mkdir -p "$dst_15"
 
-# other numeric idx values are stored in figs/15
+# other numeric idx values are stored in figs/4-21
 for idx_path in csv/*; do
   idx="$(basename "$idx_path")"
 
